@@ -22,7 +22,9 @@ Most of them solve the same problem from different angles: **you run many agent 
 parallel, you come back hours later, and every one of them greets you with a blank prompt** —
 sitting in a worktree whose branch may have been merged, abandoned, or left far behind in the
 meantime. `cold-read` solves another one: the agent that wrote the words can't see how a
-first-time reader will misread them.
+first-time reader will misread them. `entropy` is about the codebase those sessions leave behind:
+the same idea implemented three times, agent instructions nobody can verify, and lifecycles that
+exist only as scattered `UPDATE ... SET status` statements.
 
 They follow the [Agent Skills](https://agentskills.io) open format, so they work in Claude
 Code, Claude.ai, Codex, Cursor, OpenCode, Goose, and any other skills-compatible agent.
@@ -34,6 +36,7 @@ Code, Claude.ai, Codex, Cursor, OpenCode, Goose, and any other skills-compatible
 | [`stale-check`](skills/stale-check/SKILL.md) | `/stale-check` | Says whether this branch/worktree is still worth working in — behind, merged (squash included), merged-then-kept-going, or about to conflict — and what would be lost if you dropped it |
 | [`worktree-cleanup`](skills/worktree-cleanup/SKILL.md) | `/worktree-cleanup` | Removes the worktrees and branches stale-check found dead, only after proving each one is merged (squash included) and clean |
 | [`cold-read`](skills/cold-read/SKILL.md) | `/cold-read` | Hands user-facing words (UI copy, landing pages, bios, decks, plans) to fresh-context readers who never saw the conversation, and returns numbered findings: text that shouldn't be on the page, and text that will be misread |
+| [`entropy`](skills/entropy/SKILL.md) | `/entropy` | Collapses duplicate implementations into one, turns agent instructions into lints and hooks (and tests what's left in a controlled run), and models implicit state machines in TLA+ so TLC finds races and double execution before production does |
 
 Also in this repo, for Claude Code only:
 
@@ -76,8 +79,8 @@ claude plugin install yskills@yskills
 ```
 
 Plugin skills are namespaced by the plugin, so invoke them as `/yskills:whats-next`,
-`/yskills:human-context-rebuild`, `/yskills:stale-check`, `/yskills:worktree-cleanup` and
-`/yskills:cold-read`. Claude also triggers them automatically when you say things like
+`/yskills:human-context-rebuild`, `/yskills:stale-check`, `/yskills:worktree-cleanup`,
+`/yskills:cold-read` and `/yskills:entropy`. Claude also triggers them automatically when you say things like
 "我们到哪一步了", "what should I do next" or "cold read this".
 
 The HUD is a separate plugin in the same marketplace: `/plugin install hud@yskills`. See
@@ -145,6 +148,7 @@ instead. Build the zips:
 ```bash
 scripts/package.sh
 # dist/cold-read.zip
+# dist/entropy.zip
 # dist/human-context-rebuild.zip
 # dist/stale-check.zip
 # dist/whats-next.zip
@@ -195,7 +199,7 @@ Then commit the result.
 <summary><b>Uninstall</b></summary>
 
 ```bash
-cd ~/.claude/skills && rm -rf whats-next human-context-rebuild stale-check worktree-cleanup cold-read
+cd ~/.claude/skills && rm -rf whats-next human-context-rebuild stale-check worktree-cleanup cold-read entropy
 # idle-return, if you installed it with --idle-return: delete the folder, then remove the three
 # entries that point at it from "hooks" in ~/.claude/settings.json
 rm -rf ~/.claude/hooks/idle-return
@@ -326,6 +330,29 @@ rubric; set B is held out and only checks it. With the current rubric, one run c
 problems in set A and 12 of 13 in set B, with no false alarms
 ([details](skills/cold-read/exam/README.md)).
 
+### `entropy`
+
+Many parallel agent sessions add code fast, and they add it in parallel: three helpers for the
+same thing, a rule in CLAUDE.md that nothing enforces, a `status` column that four routes and a
+cron job update with four different guards. `/entropy` (or "减熵", "reduce entropy") runs one of
+three passes, each ending in draft PRs and a machine check so the mess can't grow back:
+
+- **code** — scan for duplicate implementations, dead files and drifting copies; keep one
+  implementation, migrate every caller, delete the rest, add a lint or test with a ceiling.
+  Anything touching money, metrics, runtime behaviour or what users see waits for you.
+- **text** — measure what loads on every turn (CLAUDE.md, AGENTS.md, skill descriptions), turn
+  every checkable rule into a lint, hook or script check, and decide the rest with a
+  pre-registered controlled run (same task, with and without the text, blind-scored).
+- **state** — read every write to every status-like column, write the transition table, model it
+  in TLA+ as the code is, and let TLC find the interleavings: two requests both passing a
+  check-then-act guard, a webhook arriving twice, a job and a human racing. Each finding comes
+  with a `_Fixed` model that passes, and the fix in the code is only what that model proved.
+
+There is also a weekly **gardener** mode: pick the one kind of weed that re-grew in last week's
+merged PRs, pull it, and add a check. The state mode is the expensive one: in the run this skill
+was distilled from, 7 audit and 5 fix subagents used about 3.7M tokens, so it says the scale
+before starting.
+
 ### The hook: idle-return
 
 Claude Code has no idle event, so [`hooks/idle-return.sh`](hooks/idle-return.sh) is three hooks:
@@ -373,10 +400,14 @@ yskills/
 │   │   ├── scripts/stale_check.sh    # the read-only git probe
 │   │   └── references/examples.md    # worked examples, names changed
 │   ├── worktree-cleanup/SKILL.md
-│   └── cold-read/
+│   ├── cold-read/
+│   │   ├── SKILL.md
+│   │   ├── references/               # rubric.md, personas.md
+│   │   └── exam/                     # two answer-keyed sets and score.py
+│   └── entropy/
 │       ├── SKILL.md
-│       ├── references/               # rubric.md, personas.md
-│       └── exam/                     # two answer-keyed sets and score.py
+│       ├── references/               # subagent briefs: state audit, state fix
+│       └── scripts/state-writers-index.sh
 ├── hooks/
 │   ├── hooks.json                 # idle-return, loaded with the plugin
 │   └── idle-return.sh

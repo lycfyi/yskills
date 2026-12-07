@@ -9,8 +9,8 @@
     {
       "name": "yskills",
       "source": "./",
-      "description": "Session re-orientation, branch staleness and cleanup, and cold reads: /whats-next, /human-context-rebuild, /stale-check, /worktree-cleanup, /cold-read, plus the idle-return hook",
-      "version": "0.3.1",
+      "description": "Session re-orientation, branch staleness and cleanup, cold reads, and entropy reduction: /whats-next, /human-context-rebuild, /stale-check, /worktree-cleanup, /cold-read, /entropy, plus the idle-return hook",
+      "version": "0.4.0",
       "author": {
         "name": "lycfyi",
         "url": "https://github.com/lycfyi"
@@ -27,6 +27,7 @@
         "worktree",
         "git",
         "cold-read",
+        "entropy",
         "hooks"
       ]
     },
