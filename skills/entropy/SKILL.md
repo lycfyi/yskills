@@ -7,6 +7,10 @@ compatibility: Needs git and bash. The state mode needs Java 11+ and tla2tools.j
 
 # Entropy
 
+Credits: the code mode follows @Khazix0918 (数字生命卡兹克)'s long `/goal` prompt for architecture
+entropy reduction (https://x.com/Khazix0918/status/2126324185626734795). The gardener mode and "every correction becomes a check" come from
+@poteto (Lauren Tan)'s samwise and pstack's `/correct` (https://github.com/cursor/plugins/tree/main/pstack).
+
 Three ways a codebase gets harder to change without anyone deciding it should: the same idea
 implemented in several places (code), instructions to agents that nobody can verify (text), and
 lifecycles that exist only as scattered `UPDATE ... SET status =` statements (state). Each mode

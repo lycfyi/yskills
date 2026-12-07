@@ -332,6 +332,13 @@ problems in set A and 12 of 13 in set B, with no false alarms
 
 ### `entropy`
 
+Built on the work of two creators. The code mode follows [@Khazix0918](https://x.com/Khazix0918)
+(数字生命卡兹克)'s [long `/goal` prompt for architecture entropy reduction](https://x.com/Khazix0918/status/2126324185626734795): one source of
+truth, one canonical implementation, delete instead of accumulate, turn conventions into machine
+checks, and a scan → migrate → delete → review → guard loop. The gardener mode and "every
+correction becomes a check" come from [@poteto](https://x.com/poteto) (Lauren Tan)'s
+[samwise](https://x.com/poteto/status/2129302748898484386) and [pstack's `/correct`](https://github.com/cursor/plugins/tree/main/pstack). Thank you both.
+
 Many parallel agent sessions add code fast, and they add it in parallel: three helpers for the
 same thing, a rule in CLAUDE.md that nothing enforces, a `status` column that four routes and a
 cron job update with four different guards. `/entropy` (or "减熵", "reduce entropy") runs one of
@@ -358,11 +365,6 @@ There is also a weekly **gardener** mode: pick the one kind of weed that re-grew
 merged PRs, pull it, and add a check. The state mode is the expensive one: in the run this skill
 was distilled from, 7 audit and 5 fix subagents used about 3.7M tokens, so it says the scale
 before starting.
-
-It borrows from several creators who shared how they keep agent-written code in shape, among
-them Lauren Tan ([@poteto](https://x.com/poteto)), whose samwise "code gardener" and pstack's
-`/correct` (every correction becomes a check) shaped the gardener mode and the text mode, and
-数字生命卡兹克, whose long prompt it also draws on.
 
 ### The hook: idle-return
 
