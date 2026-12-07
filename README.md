@@ -359,6 +359,11 @@ merged PRs, pull it, and add a check. The state mode is the expensive one: in th
 was distilled from, 7 audit and 5 fix subagents used about 3.7M tokens, so it says the scale
 before starting.
 
+It borrows from several creators who shared how they keep agent-written code in shape, among
+them Lauren Tan ([@poteto](https://x.com/poteto)), whose samwise "code gardener" and pstack's
+`/correct` (every correction becomes a check) shaped the gardener mode and the text mode, and
+数字生命卡兹克.
+
 ### The hook: idle-return
 
 Claude Code has no idle event, so [`hooks/idle-return.sh`](hooks/idle-return.sh) is three hooks:
