@@ -348,6 +348,12 @@ three passes, each ending in draft PRs and a machine check so the mess can't gro
   check-then-act guard, a webhook arriving twice, a job and a human racing. Each finding comes
   with a `_Fixed` model that passes, and the fix in the code is only what that model proved.
 
+<p align="center">
+  <img src="docs/images/entropy.png" width="867" alt="A Claude Code session in a made-up shop-api repo. The user types: /entropy can a refund be paid out twice? The skill runs the state mode on the refunds domain only: refunds.status has 5 states, 9 writers in 3 repos and 2 cron jobs. It answers yes: TLC found it in 41,212 states. The shortest trace has four steps: payout job A and payout job B both read status approved because the cron retried and nothing locks the row, then each sends $40 and sets paid, which breaks the PaidAtMostOnce invariant. The fix the model proved is to claim the row first with UPDATE SET paying WHERE status = approved and send only if one row changed; the fixed model holds in 38,904 states. A draft PR follows, with a test that fails on the old code and passes on the new one. It ends with one question for the user: a refund stuck in paying after a crash, add a reaper that flags it after 1 hour?">
+  <br>
+  <sub>The state mode on a made-up shop: a TLC trace mapped to code, the fix the model proved, a draft PR, and one question. Sample data.</sub>
+</p>
+
 There is also a weekly **gardener** mode: pick the one kind of weed that re-grew in last week's
 merged PRs, pull it, and add a check. The state mode is the expensive one: in the run this skill
 was distilled from, 7 audit and 5 fix subagents used about 3.7M tokens, so it says the scale
