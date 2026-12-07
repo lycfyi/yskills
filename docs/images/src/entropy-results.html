@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- What /entropy did on the author's own production codebase (9 repos, late Nov to early Dec 2026).
+     Real numbers; bars are to scale. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="viz.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .col { padding: 18px 22px 20px; }
+  .col + .col { border-left: 1px solid var(--hair); }
+  .kick { font: 11px 'Fig Mono', Menlo, monospace; letter-spacing: 0.14em; color: var(--mute); }
+  .big { margin-top: 10px; font: 32px/1.1 'Fig Mono', Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -0.02em; }
+  .big small { font-size: 13px; color: var(--mute); letter-spacing: 0; margin-left: 8px; }
+  .viz { height: 118px; margin-top: 16px; display: flex; flex-direction: column; justify-content: flex-start; gap: 7px; }
+  .glab { font: 10.5px 'Fig Mono', Menlo, monospace; letter-spacing: 0.12em; color: var(--mute); }
+  .note { margin-top: 14px; color: var(--mute); font-size: 12.5px; line-height: 1.55; }
+  .note b { color: var(--ink); font-weight: 500; }
+
+  /* code: 9 repos */
+  .repos { display: grid; grid-template-columns: repeat(9, 18px); gap: 6px; }
+  .repo { height: 18px; border-radius: 3px; background: #2c4a37; border: 1px solid var(--green); }
+  .repo.plain { background: var(--inset); border-color: #3a414d; }
+  .legend { font: 10.5px 'Fig Mono', Menlo, monospace; color: var(--mute); display: flex; gap: 14px; }
+  .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  /* state: 292 invariants on one track */
+  .track { display: flex; width: 120px; height: 12px; border-radius: 3px; overflow: hidden; background: var(--inset); }
+  .seg { height: 100%; }
+  .seg + .seg { border-left: 1px solid var(--bg); }
+
+  /* text: to-scale bars */
+  .row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 10px; }
+  .bar { justify-self: start; min-width: 0; max-width: none; padding: 0; box-sizing: border-box; height: 12px; border-radius: 2px; background: #3a414d; }
+  .bar.after { background: var(--green); }
+  .val { white-space: nowrap; font: 11px 'Fig Mono', Menlo, monospace; color: var(--mute); text-align: right; }
+  .val.after { color: var(--green); }
+  .val.coral { color: var(--coral); }
+</style>
+<div class="card">
+  <div class="head"><span><b>/entropy</b> · one production codebase</span><span>9 repos · late Nov – early Dec 2026</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="kick">CODE</div>
+      <div class="big">−61k<small>lines deleted</small></div>
+      <div class="viz">
+        <div class="glab">9 REPOS · 7 WITH ARCH TESTS</div>
+        <div class="repos">
+          <div class="repo"></div><div class="repo"></div><div class="repo"></div><div class="repo"></div><div class="repo"></div><div class="repo"></div><div class="repo"></div><div class="repo plain"></div><div class="repo plain"></div>
+        </div>
+        <div class="legend"><span><span class="sw" style="background:#2c4a37;border:1px solid var(--green)"></span>arch tests</span><span><span class="sw" style="background:var(--inset);border:1px solid #3a414d"></span>no arch tests</span></div>
+      </div>
+      <div class="note"><b>16 PRs, 9 repos</b>, all shipped. One batch deleted 236 files.</div>
+    </div>
+    <div class="col">
+      <div class="kick">STATE · TLA+</div>
+      <div class="big">292<small>implicit invariants</small></div>
+      <div class="viz">
+        <div class="glab">OUT OF 292</div>
+        <div class="row"><div class="track"><div class="seg" style="width:31.6px;background:var(--coral)"></div></div><div class="val coral">77 violated</div></div>
+        <div class="row"><div class="track"><div class="seg" style="width:31.6px;background:var(--green)"></div><div class="seg" style="width:11.9px;background:#2f8a43"></div></div><div class="val after">106 proved</div></div>
+        <div class="legend"><span><span class="sw" style="background:var(--green)"></span>77 Apalache</span><span><span class="sw" style="background:#2f8a43"></span>29 Z3</span></div>
+      </div>
+      <div class="note">TLC found counterexamples on money paths, e.g. <b>one reward payable twice</b>. 7&nbsp;fixes shipped.</div>
+    </div>
+    <div class="col">
+      <div class="kick">TEXT</div>
+      <div class="big">−92%<small>root CLAUDE.md</small></div>
+      <div class="viz">
+        <div class="glab">SIZE</div>
+        <div class="row"><div class="bar" style="width:120px"></div><div class="val">20,264 B</div></div>
+        <div class="row"><div class="bar after" style="width:9.9px"></div><div class="val after">1,669 B</div></div>
+        <div class="glab" style="margin-top:2px">COST PER RUN · LARGER TASK</div>
+        <div class="row"><div class="bar" style="width:120px;height:6px"></div><div class="val">$0.85</div></div>
+        <div class="row"><div class="bar after" style="width:93.2px;height:6px"></div><div class="val after">$0.66</div></div>
+      </div>
+      <div class="note">Full text never scored the <b>pre-registered +2 points</b> over the minimal one, on two real tasks.</div>
+    </div>
+  </div>
+  <div class="foot">67 tables with status columns · 7 domains in TLA+ · state audit: 12 subagents, ~3.7M tokens</div>
+</div>

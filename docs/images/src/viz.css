@@ -1,0 +1,47 @@
+/* Shared look for the README result and diagram figures: a dark card like the terminal
+   figures, without the window chrome, so measured results read differently from live output. */
+@import url('term.css');
+
+:root {
+  --inset: #1c2028;
+  --hair: #2a2f3a;
+  --ink: #e6ebf2;
+  --mute: #8b949e;
+  --coral: #f0705a;
+}
+
+.card {
+  width: 820px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  color: var(--ink);
+  font: 13px/1.5 -apple-system, 'Helvetica Neue', sans-serif;
+  overflow: hidden;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 22px 12px;
+  border-bottom: 1px solid var(--hair);
+  font: 11px 'Fig Mono', Menlo, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.head b { color: var(--ink); font-weight: normal; }
+.mono { font-family: 'Fig Mono', Menlo, monospace; font-variant-numeric: tabular-nums; }
+.mute { color: var(--mute); }
+.green { color: var(--green); }
+.coral { color: var(--coral); }
+.cyan { color: var(--cyan); }
+.yellow { color: var(--yellow); }
+.foot {
+  padding: 10px 22px 12px;
+  border-top: 1px solid var(--hair);
+  font: 12px 'Fig Mono', Menlo, monospace;
+  color: var(--mute);
+  letter-spacing: 0.02em;
+}

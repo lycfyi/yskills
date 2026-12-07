@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- How the pieces fit: the return-to-session loop on top, the two rails that keep words and
+     code clean underneath. Solid line = the step runs on its own; dashed = a gap or an option. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="viz.css">
+<style>
+  svg { display: block; }
+  .t { font: 13px 'Fig Mono', Menlo, monospace; fill: var(--ink); }
+  .t.hero { font-size: 15px; font-weight: bold; fill: var(--green); }
+  .t.dim { fill: var(--mute); }
+  .s { font: 11px -apple-system, 'Helvetica Neue', sans-serif; fill: var(--mute); }
+  .s.ink { fill: var(--ink); }
+  .k { font: 10.5px 'Fig Mono', Menlo, monospace; letter-spacing: 0.14em; fill: var(--mute); }
+</style>
+<div class="card">
+  <div class="head"><span><b>yskills</b> · how the pieces fit</span><span>solid = main path · dashed = gap or option · cyan = hud</span></div>
+  <svg width="824" height="322" viewBox="0 0 824 322">
+    <defs>
+      <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="#7f8793"/>
+      </marker>
+      <marker id="arg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="#3fb950"/>
+      </marker>
+    </defs>
+
+    <text class="k" x="22" y="26">COMING BACK TO A SESSION</text>
+
+    <!-- return path: the next session -->
+    <path d="M729,62 L729,46 L70,46 L70,62" fill="none" stroke="#4a515c" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+    <text class="s" x="408" y="40" text-anchor="middle">back to parallel work · <tspan class="ink" style="font-family:'Fig Mono',Menlo,monospace">session-sync</tspan> shares decisions across sessions</text>
+
+    <!-- nodes -->
+    <rect x="22" y="64" width="96" height="52" rx="7" fill="none" stroke="#4a515c" stroke-dasharray="4 4"/>
+    <text class="t dim" x="70" y="88" text-anchor="middle">away</text>
+    <text class="s" x="70" y="104" text-anchor="middle">3 h or more</text>
+
+    <rect x="146" y="64" width="170" height="52" rx="7" fill="#1c2028" stroke="#45c4cf"/>
+    <text class="t" x="231" y="88" text-anchor="middle">idle-return · hud</text>
+    <text class="s" x="231" y="104" text-anchor="middle">notice the gap</text>
+
+    <rect x="344" y="58" width="140" height="64" rx="8" fill="#16241b" stroke="#3fb950" stroke-width="1.5"/>
+    <text class="t hero" x="414" y="88" text-anchor="middle">whats-next</text>
+    <text class="s ink" x="414" y="106" text-anchor="middle">close it? next step?</text>
+
+    <rect x="512" y="64" width="126" height="52" rx="7" fill="#1c2028" stroke="#3a414d"/>
+    <text class="t" x="575" y="88" text-anchor="middle">stale-check</text>
+    <text class="s" x="575" y="104" text-anchor="middle">is the branch dead?</text>
+
+    <rect x="656" y="64" width="146" height="52" rx="7" fill="#1c2028" stroke="#3a414d"/>
+    <text class="t" x="729" y="88" text-anchor="middle" style="font-size:12px">worktree-cleanup</text>
+    <text class="s" x="729" y="104" text-anchor="middle">remove what merged</text>
+
+    <!-- flow -->
+    <line x1="118" y1="90" x2="144" y2="90" stroke="#4a515c" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+    <line x1="316" y1="90" x2="342" y2="90" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arg)"/>
+    <line x1="484" y1="90" x2="510" y2="90" stroke="#7f8793" stroke-width="1.2" marker-end="url(#ar)"/>
+    <line x1="638" y1="90" x2="654" y2="90" stroke="#7f8793" stroke-width="1.2" marker-end="url(#ar)"/>
+
+    <!-- branch: recap only -->
+    <line x1="414" y1="122" x2="414" y2="146" stroke="#4a515c" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+    <rect x="319" y="148" width="190" height="34" rx="6" fill="none" stroke="#4a515c" stroke-dasharray="4 4"/>
+    <text class="t dim" x="414" y="169" text-anchor="middle" style="font-size:12px">human-context-rebuild</text>
+    <text class="s" x="520" y="169" style="font-size:12px">recap only, no decisions</text>
+
+    <!-- rails -->
+    <line x1="22" y1="204" x2="802" y2="204" stroke="#2a2f3a"/>
+    <text class="k" x="22" y="226">KEEPING THE WORK CLEAN</text>
+    <rect x="22" y="238" width="120" height="24" rx="5" fill="#15171c" stroke="#3fb950"/>
+    <text class="t" x="82" y="255" text-anchor="middle" style="fill:#3fb950">cold-read</text>
+    <text class="s ink" x="162" y="255" style="font-size:12.5px">words checked by fresh agents that never saw the chat, before users do</text>
+    <rect x="22" y="272" width="120" height="24" rx="5" fill="#15171c" stroke="#3fb950"/>
+    <text class="t" x="82" y="289" text-anchor="middle" style="fill:#3fb950">entropy</text>
+    <text class="s ink" x="162" y="289" style="font-size:12.5px">duplicate code, unchecked rules and racy state, collapsed and guarded</text>
+  </svg>
+</div>
