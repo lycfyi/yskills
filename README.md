@@ -362,7 +362,7 @@ before starting.
 It borrows from several creators who shared how they keep agent-written code in shape, among
 them Lauren Tan ([@poteto](https://x.com/poteto)), whose samwise "code gardener" and pstack's
 `/correct` (every correction becomes a check) shaped the gardener mode and the text mode, and
-数字生命卡兹克.
+数字生命卡兹克, whose long prompt it also draws on.
 
 ### The hook: idle-return
 
