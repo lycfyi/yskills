@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- One month of the author's own manual Claude Code sessions (October 2026, scanned 10-31).
+     Every bar is out of 1,164 sessions. yskills pieces in colour, other workflows in grey. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="viz.css">
+<style>
+  .kpis { display: grid; grid-template-columns: auto auto 1fr; gap: 40px; padding: 18px 22px 6px; align-items: end; }
+  .kpi .n { font: 32px/1 'Fig Mono', Menlo, monospace; letter-spacing: -0.02em; }
+  .kpi .l { font-size: 12px; color: var(--mute); margin-top: 6px; }
+  .main { display: grid; grid-template-columns: 1fr 200px; }
+  .bars { padding: 14px 22px 18px; }
+  .br { display: grid; grid-template-columns: 126px 1fr 196px; align-items: center; gap: 10px; height: 28px; }
+  .name { font: 12px 'Fig Mono', Menlo, monospace; color: var(--ink); white-space: nowrap; }
+  .name.other { color: var(--mute); }
+  .lane { height: 12px; background: var(--inset); border-radius: 2px; position: relative; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+  .num { font: 12px 'Fig Mono', Menlo, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .num small { color: var(--mute); font-size: 10.5px; margin-left: 6px; }
+  .side { border-left: 1px solid var(--hair); padding: 18px 20px 18px; display: flex; flex-direction: column; justify-content: center; }
+  .kick { font: 11px 'Fig Mono', Menlo, monospace; letter-spacing: 0.14em; color: var(--mute); }
+  .steps { display: flex; align-items: flex-end; gap: 14px; height: 120px; margin-top: 16px; border-bottom: 1px solid var(--hair); }
+  .sc { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 56px; }
+  .sv { font: 12px 'Fig Mono', Menlo, monospace; margin-bottom: 4px; }
+  .st { width: 44px; background: var(--green); border-radius: 2px 2px 0 0; }
+  .sl { display: flex; gap: 14px; margin-top: 6px; font: 10.5px 'Fig Mono', Menlo, monospace; color: var(--mute); }
+  .sl span { width: 56px; text-align: center; }
+  .sn { display: flex; gap: 14px; font: 12px 'Fig Mono', Menlo, monospace; }
+  .sn span { width: 44px; text-align: center; }
+  .cap { font-size: 11.5px; color: var(--mute); margin-top: 10px; line-height: 1.5; }
+</style>
+<div class="card">
+  <div class="head"><span><b>one month of use</b> · the author's own sessions</span><span>October 2026 · scanned 10-31</span></div>
+  <div class="main">
+    <div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">1,164</div><div class="l">manual Claude Code sessions</div></div>
+        <div class="kpi"><div class="n mute">4,373</div><div class="l">messages typed by the author</div></div>
+        <div></div>
+      </div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="side">
+      <div class="kick">COLD-READ / WEEK</div>
+      <div class="steps">
+        <div class="sc"><div class="sv mute">2</div><div class="st" style="height:3px;background:#59606b"></div></div>
+        <div class="sc"><div class="sv green">~50</div><div class="st" style="height:78px"></div></div>
+      </div>
+      <div class="sl"><span>week 1</span><span>after 10-15</span></div>
+      <div class="cap">sessions that ran cold-read</div>
+    </div>
+  </div>
+  <div class="foot">sessions out of 1,164 · cyan = hud · green = yskills skills · grey = other workflows</div>
+</div>
+<script>
+  const rows = [
+    ['hud', 929, 'var(--cyan)', '11,749 progress calls'],
+    ['whats-next', 568, 'var(--green)', '49% · 1,261 runs'],
+    ['merge & deploy', 385, '#59606b', '33%', true],
+    ['browser evidence', 354, '#59606b', '', true],
+    ['cold-read', 138, 'var(--green)', '302 runs'],
+    ['AI-flavor (zh)', 61, '#59606b', '', true],
+  ];
+  const host = document.getElementById('bars');
+  for (const [name, n, color, extra, other] of rows) {
+    const d = document.createElement('div'); d.className = 'br';
+    d.innerHTML = `<div class="name ${other ? 'other' : ''}">${name}</div>
+      <div class="lane"><div class="fill" style="width:${(n / 1164 * 100).toFixed(2)}%;background:${color}"></div></div>
+      <div class="num ${other ? 'mute' : ''}">${n.toLocaleString('en-US')}<small>${extra}</small></div>`;
+    host.append(d);
+  }
+</script>

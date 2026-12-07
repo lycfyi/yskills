@@ -29,6 +29,12 @@ exist only as scattered `UPDATE ... SET status` statements.
 They follow the [Agent Skills](https://agentskills.io) open format, so they work in Claude
 Code, Claude.ai, Codex, Cursor, OpenCode, Goose, and any other skills-compatible agent.
 
+<p align="center">
+  <img src="docs/images/system-loop.png" width="867" alt="Diagram of how the pieces fit. Top row, coming back to a session: after 3 hours or more away, idle-return and hud notice the gap; whats-next says whether the session can be closed and what comes next; stale-check says whether the branch is dead; worktree-cleanup removes what merged. An optional side step from whats-next is human-context-rebuild, a recap with no decisions. After cleanup you go back to parallel work, where session-sync shares decisions across sessions. Below, two skills keep the work clean: cold-read has fresh agents that never saw the chat check the words before users see them; entropy collapses duplicate code, turns unchecked rules into checks, and models racy state.">
+  <br>
+  <sub>How the skills, the hook and the mods fit together.</sub>
+</p>
+
 | Skill | Command | What it does |
 | --- | --- | --- |
 | [`whats-next`](skills/whats-next/SKILL.md) | `/whats-next` | Tells you whether the session can be closed, recaps it in 3–5 lines, then hands you the next step as clickable options |
@@ -214,6 +220,12 @@ claude plugin marketplace remove yskills
 
 ## The skills
 
+<p align="center">
+  <img src="docs/images/october-usage.png" width="867" alt="Bar chart of one month of the author's own Claude Code use, October 2026, scanned on October 31: 1,164 manual sessions and 4,373 typed messages. Sessions that used each piece: hud 929, with 11,749 progress calls; whats-next 568, 49%, 1,261 runs; merge and deploy 385; browser evidence 354; cold-read 138, 302 runs; AI-flavor check for Chinese drafts 61. Merge and deploy, browser evidence and the AI-flavor check, shown in grey, are the author's other workflows, not in this repo. Side chart: cold-read ran in 2 sessions in the first week and in about 50 sessions a week from October 15 on.">
+  <br>
+  <sub>How often the author used each piece in one month. Grey bars are workflows not in this repo.</sub>
+</p>
+
 ### `whats-next`
 
 You run many sessions in parallel. You come back after half a day and can't remember where
@@ -330,6 +342,12 @@ rubric; set B is held out and only checks it. With the current rubric, one run c
 problems in set A and 12 of 13 in set B, with no false alarms
 ([details](skills/cold-read/exam/README.md)).
 
+<p align="center">
+  <img src="docs/images/cold-read-exam.png" width="867" alt="Grid chart of the cold-read calibration exam. Each cell is one answer-keyed problem, caught or missed. Set A, used to tune the rubric: the old rubric caught 10 of 21, the current one 20 of 21. Set B, held out: old 10 of 13, current 12 of 13. Zero false alarms with the current rubric. About 130k tokens per rubric review.">
+  <br>
+  <sub>The calibration exam, old rubric against current. Set B was never used for tuning.</sub>
+</p>
+
 ### `entropy`
 
 Built on the work of two creators. The code mode follows [@Khazix0918](https://x.com/Khazix0918)
@@ -354,6 +372,12 @@ three passes, each ending in draft PRs and a machine check so the mess can't gro
   in TLA+ as the code is, and let TLC find the interleavings: two requests both passing a
   check-then-act guard, a webhook arriving twice, a job and a human racing. Each finding comes
   with a `_Fixed` model that passes, and the fix in the code is only what that model proved.
+
+<p align="center">
+  <img src="docs/images/entropy-results.png" width="867" alt="Three-panel chart, bars to scale, of what entropy did on one production codebase, 9 repos, late November to early December 2026. Code: 16 PRs across 9 repos, all merged and deployed; one batch deleted 236 files, about 61k lines; architecture tests now guard 7 of the 9 repos. State, TLA+: 292 implicit invariants; 77 violated, with counterexamples, and 106 proved, each out of 292, with the 106 split into 77 Apalache and 29 Z3; TLC found counterexamples on money paths, for example one reward payable twice; 7 fixes shipped. Text: the root CLAUDE.md shrank about 92%, from 20,264 to 1,669 bytes; cost per run on the larger task fell from $0.85 to $0.66; on two real tasks, the full text never scored the pre-registered 2 extra points over the 1,669-byte version. Footer: 67 tables with status columns and 7 domains modelled in TLA+; the state audit used 12 subagents and about 3.7M tokens.">
+  <br>
+  <sub>Results on the author's production codebase, 9 repos. Bars are to scale.</sub>
+</p>
 
 <p align="center">
   <img src="docs/images/entropy.png" width="867" alt="A Claude Code session in a made-up shop-api repo. The user types: /entropy can a refund be paid out twice? The skill runs the state mode on the refunds domain only: refunds.status has 5 states, 9 writers in 3 repos and 2 cron jobs. It answers yes: TLC found it in 41,212 states. The shortest trace has four steps: payout job A and payout job B both read status approved because the cron retried and nothing locks the row, then each sends $40 and sets paid, which breaks the PaidAtMostOnce invariant. The fix the model proved is to claim the row first with UPDATE SET paying WHERE status = approved and send only if one row changed; the fixed model holds in 38,904 states. A draft PR follows, with a test that fails on the old code and passes on the new one. It ends with one question for the user: a refund stuck in paying after a crash, add a reaper that flags it after 1 hour?">

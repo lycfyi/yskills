@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- cold-read's calibration exam: one cell per planted problem. Set A tunes the rubric,
+     set B is held out. Real scores from skills/cold-read/exam. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="viz.css">
+<style>
+  .body2 { display: grid; grid-template-columns: 362px 288px 1fr; }
+  .zone { padding: 18px 22px 20px; }
+  .zone + .zone { border-left: 1px solid var(--hair); }
+  .kick { font: 11px 'Fig Mono', Menlo, monospace; letter-spacing: 0.14em; color: var(--mute); margin-bottom: 14px; }
+  .r { display: grid; grid-template-columns: 62px 1fr 42px; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .lab { font: 11px 'Fig Mono', Menlo, monospace; color: var(--mute); }
+  .cells { display: flex; gap: 2px; }
+  .c { width: 7px; height: 16px; border-radius: 2px; background: #3a414d; }
+  .c.hit { background: var(--green); }
+  .c.miss { background: transparent; border: 1px solid var(--coral); }
+  .c.old { background: #59606b; }
+  .score { font: 13px 'Fig Mono', Menlo, monospace; text-align: right; font-variant-numeric: tabular-nums; }
+  .read { font: 30px/1 'Fig Mono', Menlo, monospace; color: var(--green); }
+  .read.c2 { color: var(--cyan); font-size: 22px; margin-top: 14px; }
+  .rl { font-size: 12px; color: var(--mute); margin-top: 5px; }
+</style>
+<div class="card">
+  <div class="head"><span><b>/cold-read</b> · calibration exam</span><span>one cell = one known problem</span></div>
+  <div class="body2">
+    <div class="zone" id="a">
+      <div class="kick">SET A · USED TO TUNE</div>
+    </div>
+    <div class="zone" id="b">
+      <div class="kick">SET B · HELD OUT</div>
+    </div>
+    <div class="zone">
+      <div class="read">0</div>
+      <div class="rl">false alarms</div>
+      <div class="read c2">≈130k</div>
+      <div class="rl">tokens / review</div>
+    </div>
+  </div>
+  <div class="foot"><span class="green">■</span> caught · <span class="coral">□</span> missed · <span class="mute">■</span> caught by the old rubric · set A tunes the rubric, set B only checks it</div>
+</div>
+<script>
+  function row(label, hit, total, cls) {
+    const r = document.createElement('div'); r.className = 'r';
+    let cells = '';
+    for (let i = 0; i < total; i++) cells += `<div class="c ${i < hit ? cls : 'miss'}"></div>`;
+    r.innerHTML = `<div class="lab">${label}</div><div class="cells">${cells}</div><div class="score ${cls === 'hit' ? 'green' : 'mute'}">${hit}/${total}</div>`;
+    return r;
+  }
+  const a = document.getElementById('a'), b = document.getElementById('b');
+  a.append(row('old', 10, 21, 'old'), row('current', 20, 21, 'hit'));
+  b.append(row('old', 10, 13, 'old'), row('current', 12, 13, 'hit'));
+</script>
