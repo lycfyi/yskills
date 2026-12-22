@@ -6,7 +6,7 @@ Two answer-keyed sets of in-app copy. They measure how much a cold-read reviewer
 
 | Set | Exam | Items | With a problem | Fine | Key | Use |
 |---|---|---|---|---|---|---|
-| A | `exam-a.md` | 27 | 21 | 6 | `key-a.json` | Tuning: rules and examples may come from it |
+| A | `exam-a.md` | 31 | 23 | 8 | `key-a.json` | Tuning: rules and examples may come from it |
 | B | `exam-b.md` | 18 | 13 | 5 | `key-b.json` | **Held out**: checking only |
 
 Set B is never used to tune the reviewer's rules. It only checks them, so you can tell whether the rules generalize or have just memorized set A. Don't quote set B items in the rubric.
@@ -36,11 +36,18 @@ When a simulation, a usability test or a support ticket shows a new copy problem
 
 | Reviewer | Set A | Set B |
 |---|---|---|
-| Strongest model (Opus 5.5) with the current rubric | 20/21 (95%), FP 0/6 | 12/13 (92%), FP 0/5 |
-| Same, before the two additions to signals 8 and 12 (made from set A misses only) | 17/21 (81%), FP 1/6 | 11/13 (85%), FP 0/5 |
+| Opus with the current rubric (2026-12-21; set A run twice, same score) | 23/23 (100%), FP 1/8 | 11/13 (85%), FP 0/5 |
+| Opus with the October rubric, same day (set A run twice, same score) | 21/21 (100%), FP 1/6 | 11/13 (85%), FP 0/5 |
+| Opus 5.5 with the October rubric (2026-10-31) | 20/21 (95%), FP 0/6 | 12/13 (92%), FP 0/5 |
+| Opus 5.5, before the two additions to signals 8 and 12 (made from set A misses only) | 17/21 (81%), FP 1/6 | 11/13 (85%), FP 0/5 |
 | Fast model (Haiku 5.5) reading and judging alone with `lazy-read-prompt.md` | 12/21 (57%), FP 1/6 | not run |
 
-One run per cell, 2026-10-31, each by a fresh reviewer that saw only the exam and the rubric.
+Items 28–31 were added on 2026-12-21 with signal 16 and the landing-page check. A first draft of
+those rules missed item 23 in three runs out of three, while the October rubric caught it twice; the
+filter-and-toggle sentence in signal 11 brought it back. The false positive is item 9 in every
+December run, under both rubrics.
+
+One run per cell unless noted. October runs are from 2026-10-31. Each is by a fresh reviewer that saw only the exam and the rubric.
 Single runs vary, so when a change moves a score by one item, run it again before trusting it.
 
 Write each cell as caught/total (%) plus false positives, for example `20/21 (95%), FP 1/6`.

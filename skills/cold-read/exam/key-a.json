@@ -20,7 +20,9 @@
     "22": "Sends the work back for a preference the brief never asked for. The student asks 'is this a new rule?' and feels accused.",
     "23": "Can't tell what 'featured' is based on: featured by whom, and how?",
     "25": "Unreadable: 'install' and 'writes' are implementation words, and nobody knows what the short code is.",
-    "26": "The announcement carries no content; nobody can tell what changed."
+    "26": "The announcement carries no content; nobody can tell what changed.",
+    "28": "Three lines about what the product couldn't find out. The seller reads them as warning signs about this printer. Delete the block; don't turn it into 'None' or '0', which nobody checked.",
+    "29": "Says how the feature works, not what the owner gets. He can't tell why he should care and scrolls on."
   },
   "good": {
     "3": "The doubt is written on the button itself, so the owner decides knowing about it.",
@@ -28,6 +30,8 @@
     "14": "Says who decides; after this line, owners stopped treating the assistant as the gatekeeper.",
     "19": "Dated, says the rule is new and not the student's fault, and points at what already meets it; the student didn't feel blamed and made the change.",
     "24": "Refuses and gives the reason; no misunderstanding followed.",
-    "27": "The owner understood the report was already sent back and won't be paid unless he approves it."
+    "27": "The owner understood the report was already sent back and won't be paid unless he approves it.",
+    "30": "Leads with the result, and says whose number it is and what it is compared with.",
+    "31": "A zero that was really checked, with its total and period; it is not a missing value."
   }
 }

@@ -30,7 +30,7 @@ Ask two questions of every sentence:
 1. Does a first-time user need this sentence?
 2. If it were deleted, what would the user no longer know or be able to do?
 
-If you can't answer question 2, the sentence should go. Seven kinds of construction log:
+If you can't answer question 2, the sentence should go. Eight kinds of sentence that fail it (16 was added later, so the numbers below keep their meaning):
 
 | # | Signal | Examples |
 |---|---|---|
@@ -41,6 +41,14 @@ If you can't answer question 2, the sentence should go. Seven kinds of construct
 | 5 | Repeats what the page already says | The subtitle repeats the title; every card repeats the same sentence |
 | 6 | Promises and hedges | "We'll reply within 24 hours", "usually fast", "might", "roughly", "Friendly reminder:", "Note:" |
 | 7 | Placeholders and drafts | "Example", "TBD", "Put a description here", half-translated phrases, unrendered icon codes |
+| 16 | Reports what the product couldn't find out | "3 accounts with no data", "Response time: unknown", "Can't be checked because they never signed in". Verdict: delete the cell, or the whole row if nothing in it was checked, without explaining why. **Never rewrite it as "None", "0" or "✓"**: not checked is not the same as none, so that would be a new claim nobody verified. A zero that was really checked ("0 of 58 invoices overdue") stays, and so does a gap the reader must act on ("Add your tax ID to get paid"). |
+
+### Landing, comparison and product pages: "so what?"
+
+Only for pages that have to sell; skip this for in-app copy. The heading or first sentence of
+each section must say what the reader gets (time saved, money kept, fewer mistakes), not only
+what the feature is or how it works. A result needs a real number and where it comes from; if
+there is none, report that it is missing. Don't invent one. Report these as "outcome missing".
 
 ## Pass 2: what will the lazy reader take away?
 
@@ -57,7 +65,7 @@ Then check every sentence for these eight signals:
 | 8 | Terms that don't connect | Internal wording ("v3 flow", "1 open", "the queue"); a group name the reader doesn't know ("unassigned members"); references the reader can't resolve ("the 3 options", "this one", "the new version") — even when the reader wrote the document being referred to, they won't remember it, so name the items on screen. A list of groups where one has no count or no definition ("Notify everyone who hasn't replied" next to "Notify 3 people awaiting review"): who is in it? Ask: from this screen alone, do they know which one is meant? |
 | 9 | Raw values | Codes, URLs, short IDs, ticket numbers (`SPRING-15`, `#a8Q2k`, `T-0042`) shown to someone deciding, with no word on what it is or what it's for. Not a problem when shown to someone who just copies it somewhere (a code the user has to paste). |
 | 10 | Unclear subject | "Pending 2 hours" — who is waiting for whom? "Will be sent automatically" — which parts are automatic and which still need them? "I've sorted these for you" — who makes the final call? |
-| 11 | Buttons that don't say the consequence | The button name doesn't match its group (the group says "Reject", the button asks for changes); from the words alone you can't tell who gets notified, whether it takes effect at once, or whether it can be undone. |
+| 11 | Buttons that don't say the consequence | The button name doesn't match its group (the group says "Reject", the button asks for changes); from the words alone you can't tell who gets notified, whether it takes effect at once, or whether it can be undone. A filter or toggle counts too: "Hide unverified" — verified by whom, and does it change only my view or what everyone sees? |
 | 12 | Risk not at the decision point, or too abstract | (a) The risk sits in small print under the button, on line two, or on the next page, while the button just says "Got it, continue" or "Confirm" — a lazy reader only reads the button. (b) The risk is boilerplate ("Results not guaranteed", "Proceed with caution") — read, then ignored. Write the consequence they can see ("Bad entries may get through", "This notifies all 37 members now", "Can't be undone"): what will happen to them, not what the feature doesn't do ("doesn't check whether…") and not a disclaimer. **Never suggest moving risk text off the button.** |
 | 13 | One thing with two names, or two places that contradict | A tab says "Archived" and the page inside says "Hidden"; one card calls a feature by one name and the settings page by another; the pricing page says "cancel anytime" and checkout says "billed yearly, non-refundable". |
 | 14 | Numbers without a unit or reference | A column says "Published" and you can't tell how many of what, in what order; "Rank 4" without saying out of how many or among whom; a badge reading "3/12" with no label; a threshold with no number. |
