@@ -37,8 +37,8 @@ Code, Claude.ai, Codex, Cursor, OpenCode, Goose, and any other skills-compatible
 
 | Skill | Command | What it does |
 | --- | --- | --- |
-| [`whats-next`](skills/whats-next/SKILL.md) | `/whats-next` | Tells you whether the session can be closed, recaps it in 3–5 lines, then hands you the next step as clickable options |
-| [`human-context-rebuild`](skills/human-context-rebuild/SKILL.md) | `/human-context-rebuild` | Pure recap, no decisions — a sub-30-second re-orientation in a fixed 5-field format |
+| [`whats-next`](skills/whats-next/SKILL.md) | `/whats-next` | Tells you whether the session can be closed, recaps it in four lines, then hands you the one decision that needs you as clickable options |
+| [`human-context-rebuild`](skills/human-context-rebuild/SKILL.md) | `/human-context-rebuild` | Pure recap, no decisions — a sub-30-second re-orientation in a fixed 6-field format |
 | [`stale-check`](skills/stale-check/SKILL.md) | `/stale-check` | Says whether this branch/worktree is still worth working in — behind, merged (squash included), merged-then-kept-going, or about to conflict — and what would be lost if you dropped it |
 | [`worktree-cleanup`](skills/worktree-cleanup/SKILL.md) | `/worktree-cleanup` | Removes the worktrees and branches stale-check found dead, only after proving each one is merged (squash included) and clean |
 | [`cold-read`](skills/cold-read/SKILL.md) | `/cold-read` | Hands user-facing words (UI copy, landing pages, bios, decks, plans) to fresh-context readers who never saw the conversation, and returns numbered findings: text that shouldn't be on the page, and text that will be misread |
@@ -237,10 +237,12 @@ Type `/whats-next` and the session re-orients you instead:
    running, everything on disk" / "⚠️ not yet — X is still running / Y only exists in this
    conversation"). If it's not closable, it names the single cheapest action that would make
    it closable.
-2. A 3–5 line recap of what the session is about and where it stopped.
-3. The next step as clickable choices (Yes/No, A/B/C/D) — concrete actions like "deploy to
-   staging and run acceptance", never "continue the work". Pick one and it executes
-   immediately. No blank prompt to fill in.
+2. The one thing that needs you, then what the agent does next and where the work stands:
+   four lines in all.
+3. If something does need you, that one decision as clickable choices (Yes/No, A/B/C/D) —
+   concrete actions like "deploy to staging and run acceptance", never "continue the work".
+   Pick one and it executes immediately. If nothing needs you, it says so and stops: no filler
+   question.
 
 Rules baked into the prompt: only trust actual tool-call records (a step that was described
 but never executed didn't happen); never fabricate results for anything still running; never
@@ -257,6 +259,7 @@ The companion skill: a pure recap, no decisions. Type `/human-context-rebuild` (
 "remind me what we're doing" / "我们到哪一步了") and get a sub-30-second re-orientation:
 
 ```
+**需要你 / Needs you**: …   (the one thing waiting on you, or "nothing")
 **现在在做 / Now**: …
 **为什么 / Why**: …
 **目标 / Goal**: …

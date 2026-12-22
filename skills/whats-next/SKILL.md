@@ -22,7 +22,8 @@ license: MIT
 
 The user runs many sessions in parallel and comes back after hours away. They cannot
 remember where this conversation stands. The job: rebuild the state FOR them, then hand
-them a small set of concrete, clickable decisions — never a blank prompt to fill in.
+them the one decision only they can make, as clickable options — or tell them plainly that
+nothing needs them.
 
 **The user's attention is the scarcest input.** Every session is waiting on the agent or
 on the user. What the user most needs on return is the short list of things only they can
@@ -117,10 +118,18 @@ in this conversation is not open — act on it.
 Trust the conversation record over memory of intent: if a step was described but no tool
 call shows it happened, it did not happen.
 
-### 2. Brief recap first (3–6 lines)
+### 2. Brief recap first (at most 4 lines)
 
-Before asking anything, print a tight orientation so the choices make sense. Order:
-verdict, then what needs the user, then the state lines.
+Print the recap as normal text before any AskUserQuestion call. Some clients condense the
+text before a dialog into one short paragraph, so the verdict goes in the very first
+sentence and says outright whether the session can be closed. "Nothing left for you to do"
+or "the PR isn't merged yet" is not a verdict. Four lines, in this order; the notes below
+say how to write each one:
+
+1. The close-session verdict.
+2. The one thing that needs the user, or "没有要你做的事" / "Nothing needs you".
+3. What the agent does next on its own, plus anything in flight or blocked.
+4. What this session is about, the last milestone, and the deploy status if code is involved.
 
 - **First line, always: the close-session verdict.** State plainly whether this session
   can be closed right now — "✅ 可以关：没有在跑的任务，成果都已落盘" or
@@ -144,12 +153,11 @@ verdict, then what needs the user, then the state lines.
   what it unblocks. The user must not need to scroll back.
   For an access item (a login, a secret, a device), give the exact step: the command,
   the URL, the account. It usually cannot be an option; it is an instruction.
-- **Third: what the agent will do on its own** — one line, "我接下来自己做：…", for
-  the agent-doable items, plus one line for each default the agent chose ("我按 X 定了，
-  要改说一声"). No question about them.
-- One line: what this session is about.
-- One line: last completed milestone.
-- One line, whenever code is involved: deploy status in plain words — "已部署到
+- **Third: what the agent will do on its own** — "我接下来自己做：…" for the agent-doable
+  items, any default the agent chose ("我按 X 定了，要改说一声"), and anything in flight or
+  blocked. No question about them.
+- **Fourth: where things stand** — what this session is about and the last completed
+  milestone. Whenever code is involved, add the deploy status in plain words — "已部署到
   prod" / "合并了但还没部署" / "还没合并" / "改的是文档，不需要部署". Never leave
   this ambiguous; an undeployed change is reported as not finished.
   Then say what the user will NOT see yet and why, in terms of what they look at — e.g.
@@ -157,7 +165,6 @@ verdict, then what needs the user, then the state lines.
   A session that only changed docs or config can still leave the user's page unchanged
   because a dependency hasn't landed. Check the open PRs the work depends on before
   saying "no deploy needed" is the whole story.
-- One line each: anything in flight or blocked.
 - **Standard SOP — post-deploy verification: you verify, the user looks once.** If a
   bigger code or rule change is deployed but not yet verified, the recommended option is
   that YOU verify it now — a browser tool screenshot, `curl`, or a read-only query — and
@@ -196,10 +203,14 @@ Not fork points (never ask these):
 - Permission-seeking for reversible work that follows from the original request.
 - "Should I do X?" where X is agent-doable — announce it in the recap and do it.
 
-### 4. Ask via AskUserQuestion
+### 4. Ask via AskUserQuestion — only if something needs the user
 
-One AskUserQuestion call with ONE question: the top-ranked "needs the user" item from
-the recap. Do not mention how many other items wait. Add a second question in the same
+If step 1 found nothing that needs the user and there is no real fork, do not open a
+dialog. End after the recap. "What next?" with made-up follow-ups is not a question: it
+makes the user read options to learn that nothing is waiting.
+
+Otherwise, make one AskUserQuestion call with ONE question: the top-ranked "needs the user"
+item from the recap. Do not mention how many other items wait. Add a second question in the same
 call only when it is about the same item (e.g. which option, then which wording) and
 answering both at once saves a round. Each question must stand on its own in the
 dialog: name the item, its source and time, and what the answer unblocks. Rules for
@@ -235,15 +246,16 @@ first in that reply, not at the end of a long report.
 ## Edge cases
 
 - **Nothing pending, task complete** (which for code means deployed, or confirmed
-  no deploy needed): say so in two lines, then ask one question offering
-  plausible follow-ups (including "结束，没别的了").
+  no deploy needed): say the session can be closed and why, add the one-line milestone,
+  and stop. No question, no list of possible follow-ups.
 - **Nothing needs the user, but work remains**: say "没有要你做的事" on the second
   line, name what the agent does next, and do it. Ask a question only if there is a real
   fork the user would care about; otherwise end the reply with when the user is needed
   next (e.g. "合并前会再找你").
 - **Everything blocked on external waits**: report what is being waited on and expected
-  timing; ask whether to poll now, switch to other work (offer specific candidates), or
-  leave it.
+  timing, say who is watching and what happens when it finishes, and stop. Ask only if the
+  user has a real choice to make about the wait (e.g. keep this session open for the check,
+  or move the check somewhere durable so it can be closed).
 - **The real next step needs substantive user input** (e.g. wording only they can write,
   a business judgment with no good default): don't force fake options. Ask the one
   open question directly and say why it can't be optioned.
