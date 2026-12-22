@@ -22,7 +22,8 @@ bash <this-skill-dir>/scripts/stale_check.sh [repo-path] [--target <branch>] [--
   worktrees (the script lists each with ahead/behind/merged/dirty/age and flags).
 - `--no-fetch` only if offline or the user says not to touch the network.
 - Target branch: `--target` → `$STALE_CHECK_TARGET` → the worktree manager's own record (super.engineering's
-  `sc worktree status`, used automatically inside such a session) → `origin/HEAD` → main/master. If the
+  `sc worktree status`, used automatically inside such a session; or the base branch Orca recorded for
+  that worktree, for any path Orca manages) → `origin/HEAD` → main/master. If the
   user or the tool that created the worktree says the base is something else (`develop`, a release
   branch), pass `--target`; don't re-derive it from the branch name.
 
