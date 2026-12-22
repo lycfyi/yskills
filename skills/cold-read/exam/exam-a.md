@@ -1,6 +1,6 @@
 # Cold-read exam A
 
-Each item gives who sees it, where they are and what they want to do, and the text on screen. Judge every item with your method. The items are in random order.
+Each item gives who sees it, where they are and what they want to do, and the text on screen. Judge every item with your method. Items 1–27 are in random order; 28–31 were added later.
 
 The items come from five fictional products: a team expense tool, an online course platform (a home-baking course), a coworking desk-booking app, a print-on-demand shop, and a recipe-box subscription.
 
@@ -33,3 +33,7 @@ The items come from five fictional products: a team expense tool, an online cour
 | 25 | Space manager (coworking app) | Settings › Authorized apps | "Each install is listed once" "Writes run immediately" "#vTq4Hn" |
 | 26 | Every student enrolled in the course (course platform) | The course page announcement, and a message in the course chat (the instructor has just changed the brief) | "Brief updated · Requirements updated" |
 | 27 | Owner (expense tool) | He called a report he had sent back "garbage"; the first sentence of the assistant's reply | "You sent this one back a moment ago, so it can't be paid now. It only gets paid if you click Approve." |
+| 28 | Seller (print-on-demand shop; choosing which printer gets her first order) | A printer's profile card, the "Track record" block | "Late orders: no data" "Refund rate: unknown" "Last active: can't be checked, this printer hasn't connected its calendar" |
+| 29 | Restaurant owner (first visit to the expense tool's public website, deciding whether to try it) | The landing page, the heading and first sentence of a section | "Rule-based receipt matching" "Our engine compares every receipt with the card feed using configurable rules." |
+| 30 | Restaurant owner (first visit to the expense tool's public website, deciding whether to try it) | The landing page, the heading and first sentence of a section | "Close the month in 2 days instead of 9" "Median of 140 restaurants in their third month with us, compared with the month before they joined." |
+| 31 | Seller (print-on-demand shop; choosing which printer gets her first order) | A printer's profile card, the "Track record" block | "0 late orders out of 214 in the last 90 days" |

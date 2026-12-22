@@ -58,7 +58,7 @@ A fast model playing the newcomer is good at producing raw confusion ("I thought
 button sends it now"). It is bad at judging. On the bundled exam, a fast model reading and
 judging alone caught 12 of the 21 problems in set A. The strongest model with this rubric
 caught 20 of 21 in set A and 12 of 13 in the held-out set B, with no false alarms (one run
-per set; details in `exam/README.md`). So a cheap reader writes notes, and the strong
+per set, October 2026; later runs and details in `exam/README.md`). So a cheap reader writes notes, and the strong
 reviewer decides.
 
 Each reader is its own fresh-context subagent. Start them in parallel.

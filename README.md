@@ -322,14 +322,14 @@ this?") hands the words to readers that never saw any of that:
 
 - a **rubric reviewer** on the strongest model, with a two-pass rubric: first, sentences that
   shouldn't be on the page at all (implementation talk, design rationale, restated requirements,
-  promises, placeholders); then a lazy-read test (what does someone who reads only the first line
+  promises, placeholders, things the product couldn't find out); then a lazy-read test (what does someone who reads only the first line
   and the buttons believe?) and eight signals such as unclear subjects, buttons that hide the
   consequence, raw codes, undefined groups and numbers without a unit;
 - **persona readers** for pages that must sell or persuade — a busy owner, a skeptical buyer, a
   CTO, three kinds of investor — each reporting what they understood and what they would do.
 
 It returns one numbered list, so you can answer "1 fix, 2 skip, 3 your call". Each reader is one
-subagent; on the 27-item exam, one rubric review used about 130k tokens.
+subagent; on the exam, one rubric review used about 130k tokens in October.
 
 <p align="center">
   <img src="docs/images/cold-read.png" width="921" alt="Left: a 'Skip next week?' sheet from a made-up recipe-box app, with three phrases underlined and numbered: 'Tier 2 members get 4 skips per quarter.', 'Changes after the cutoff are processed in the next cycle.' and the 'Continue' button. Right: the cold-read hand-over in Claude Code. Two readers who never saw the chat found three problems; each comes with the quoted text, a rewrite and what the readers thought, for example that 'Continue' kept the box coming. It ends with: reply by number, 1 fix, 2 fix, 3 your call.">
@@ -338,14 +338,14 @@ subagent; on the 27-item exam, one rubric review used about 130k tokens.
 </p>
 
 It ships with a calibration exam: two answer-keyed sets of copy. Set A was used to tune the
-rubric; set B is held out and only checks it. With the current rubric, one run caught 20 of 21
-problems in set A and 12 of 13 in set B, with no false alarms
+rubric; set B is held out and only checks it. With the current rubric, a run caught all 23
+problems in set A and 11 of 13 in set B, with one false alarm
 ([details](skills/cold-read/exam/README.md)).
 
 <p align="center">
   <img src="docs/images/cold-read-exam.png" width="867" alt="Grid chart of the cold-read calibration exam. Each cell is one answer-keyed problem, caught or missed. Set A, used to tune the rubric: the old rubric caught 10 of 21, the current one 20 of 21. Set B, held out: old 10 of 13, current 12 of 13. Zero false alarms with the current rubric. About 130k tokens per rubric review.">
   <br>
-  <sub>The calibration exam, old rubric against current. Set B was never used for tuning.</sub>
+  <sub>The calibration exam in October 2026, before and after that month's rubric change. Set B was never used for tuning.</sub>
 </p>
 
 ### `entropy`
