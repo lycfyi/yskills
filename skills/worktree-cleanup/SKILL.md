@@ -91,6 +91,22 @@ git -C <main-checkout> branch -D <branch>     # squash or patch merges, only aft
 - Leave the remote branch alone unless the user asks; hosts often delete it on merge.
   `git push <remote> --delete <branch>` changes the shared remote, so confirm first.
 
+**Worktrees Orca manages** (listed by `orca worktree list --json`): remove them through Orca,
+so its sidebar stays in sync. Take the full `id` from that list.
+
+```bash
+orca worktree rm --worktree "id:<full-id>" --delete-branch --json
+```
+
+- **It stops every terminal and agent session inside the worktree, even without `--force`.**
+  Finish step 3 first. Orca opens a plain shell in every worktree it creates, so an idle shell
+  with no child process is not a sign of use; an agent session or a running command is: ask.
+- Never add `--force`: it discards uncommitted and untracked files.
+- Read `result.branchDeleteOutcome`. `preserved` or `skipped` usually means a squash merge
+  Orca could not prove; delete that branch with `git branch -D`, only with a proof from step 2.
+  If `branchDeleted` is missing (older Orca), check with `git branch --list <branch>`.
+- Then confirm the path is gone from both `git worktree list` and `orca worktree list --json`.
+
 ## 5. Leftovers
 
 - `missing_dir` registrations: `git worktree prune --dry-run -v`, then `git worktree prune`.

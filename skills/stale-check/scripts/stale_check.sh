@@ -9,7 +9,8 @@
 #
 # Target branch, first hit wins:
 #   --target <branch> → $STALE_CHECK_TARGET → super.engineering's `sc worktree status`
-#   (only inside a super.engineering session) → <remote>/HEAD → main → master
+#   (only inside a super.engineering session) → the base branch Orca recorded for this
+#   worktree → <remote>/HEAD → main → master
 #
 # Needs git >= 2.38 for the rebase-conflict probe (older git reports REBASE_CONFLICT=unknown).
 # Uses `gh` for PR status when it is installed and authenticated; otherwise PR=n/a.
@@ -27,7 +28,7 @@ while [ $# -gt 0 ]; do
     --no-fetch) FETCH=0 ;;
     --all-worktrees) ALL_WT=1 ;;
     --target) TARGET="${2:-}"; TARGET_SOURCE=flag; shift ;;
-    -h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) REPO="$1" ;;
   esac
   shift
@@ -65,6 +66,19 @@ if [ -z "$TARGET" ] && [ -n "$SESSION_WT" ] && command -v sc >/dev/null 2>&1 \
    && [ "$(cd "$SESSION_WT" 2>/dev/null && pwd -P)" = "$(pwd -P)" ]; then
   TARGET=$(sc worktree status --json </dev/null 2>/dev/null | sed -n 's/.*"target_branch": *"\([^"]*\)".*/\1/p' | head -1)
   [ -n "$TARGET" ] && TARGET_SOURCE=sc
+fi
+# Orca records a base ref per worktree and answers for any path, not just the session's own.
+# Paths it doesn't manage, or an Orca that isn't running, give no baseRef. The alarm keeps a
+# hung app from hanging the probe (macOS has no `timeout`).
+if [ -z "$TARGET" ] && command -v orca >/dev/null 2>&1; then
+  base=$(perl -e 'alarm 5; exec @ARGV' orca worktree show --worktree "path:$(pwd -P)" --json </dev/null 2>/dev/null \
+         | sed -n 's/.*"baseRef": *"\([^"]*\)".*/\1/p' | head -1)
+  base="${base#refs/heads/}"
+  [ -n "$REMOTE" ] && { base="${base#refs/remotes/}"; base="${base#"$REMOTE"/}"; }
+  # The base can be a commit or a branch deleted since; use it only while it is a branch.
+  if [ -n "$base" ] && { git show-ref -q --verify "refs/remotes/$REMOTE/$base" || git show-ref -q --verify "refs/heads/$base"; }; then
+    TARGET="$base"; TARGET_SOURCE=orca
+  fi
 fi
 if [ -z "$TARGET" ] && [ -n "$REMOTE" ]; then
   TARGET=$(git symbolic-ref -q --short "refs/remotes/$REMOTE/HEAD" 2>/dev/null | sed "s#^$REMOTE/##")
