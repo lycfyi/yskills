@@ -19,7 +19,7 @@ Produce one short recap. No preamble, no "great question", no offering to do mor
 Use exactly these sections, in this order. Skip a section only if there's genuinely nothing to put in it (don't pad).
 
 ```
-**需要你 / Needs you**: <count first — "2 件" or "没有，agent 在继续" — then one bullet per item, ranked>
+**需要你 / Needs you**: <the ONE thing that needs you now, or "没有，agent 在继续" / "Nothing, the agent is on it">
 **现在在做 / Now**: <1 line — the active task in concrete terms>
 **为什么 / Why**: <1 line — the trigger or motivation the user gave>
 **目标 / Goal**: <1 line — the success condition>
@@ -27,7 +27,7 @@ Use exactly these sections, in this order. Skip a section only if there's genuin
 **下一步 / Next**: <1–2 lines — the very next action, and who does it: you or the agent>
 ```
 
-**Needs you** is never skipped: if nothing waits on the user, say so in that line. An item belongs there when only the user can move it:
+**Needs you** is never skipped: if nothing waits on the user, say so in that line. Something belongs there when only the user can move it:
 
 - a go-ahead they reserved for themselves: merge, deploy, production writes, sending or posting anything outward, spending money, a design or copy sign-off;
 - a judgment with no safe default;
@@ -35,7 +35,7 @@ Use exactly these sections, in this order. Skip a section only if there's genuin
 - a check only they can reach;
 - a question from an earlier turn that they never answered.
 
-Rank: what blocks the most other work, then anything with a deadline or that expires, then irreversible or outward-facing steps, then the rest. Each bullet: where it came from (which PR, message, doc, or earlier turn), what exactly they must do, and what it unblocks — a decision as a concrete example with real names and numbers. At most 3 bullets; if there are more, say how many more. Work the agent can do alone does not go here; it goes in **Next** as the agent's action.
+If several qualify, show only the top one. Never a list, never a count ("2 件", "3 items waiting"): each extra item makes the user reload another context, and the rest come up on their own when the work reaches them. To pick it, rank: what blocks the most other work, then anything with a deadline or that expires, then irreversible or outward-facing steps, then the rest. Write it so it stands alone: where it came from (which PR, message, doc, or earlier turn), what exactly they must do, and what it unblocks — a decision as a concrete example with real names and numbers. Work the agent can do alone does not go here; it goes in **Next** as the agent's action.
 
 Total length: aim for under 150 words. Hard cap 250.
 
@@ -69,4 +69,5 @@ Match the session's dominant language. If the user has been mixing Chinese and E
 - Could the user paste this into a new conversation and pick up the thread? If not, add the missing anchor.
 - Is anything in the recap something they explicitly said this turn? Cut it.
 - Does the first line tell the user whether this session waits on them? If not, fix that first.
+- Does **Needs you** hold one item and no count? If not, keep the top one and cut the rest.
 - Over 250 words? Cut Progress bullets first, then trim Why. Never cut **Needs you**.
